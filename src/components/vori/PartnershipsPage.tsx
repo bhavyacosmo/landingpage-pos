@@ -19,6 +19,9 @@ export const PartnershipsPage: React.FC = () => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [address, setAddress] = useState("");
+  const [state, setState] = useState("");
+  const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
   const [sendError, setSendError] = useState(false);
   const [submit, submitting] = useFormspark({ formId: FORMSPARK_FORM_ID });
@@ -27,7 +30,7 @@ export const PartnershipsPage: React.FC = () => {
     e.preventDefault();
     setSendError(false);
     try {
-      await submit({ name, phone, email, source: "Partnerships page" });
+      await submit({ name, phone, email, address, state, message, source: "Partnerships page" });
       setSent(true);
     } catch {
       setSendError(true);
@@ -45,7 +48,7 @@ export const PartnershipsPage: React.FC = () => {
               Partner with Produce Ai.
             </h1>
             <p className="mt-8 text-[19px] leading-[1.55] text-ink/70 max-w-[32rem]">
-              For ISOs and ISPs that sell payment terminals but have no software to run on them.
+              For ISOs that sell payment terminals but have no software to run on them.
             </p>
 
             <ol className="mt-14 border-t border-ink/15">
@@ -90,6 +93,18 @@ export const PartnershipsPage: React.FC = () => {
                   <div>
                     <label className={LABEL} htmlFor="pn-email">Email<span className="text-[#d92d20] ml-0.5" aria-hidden="true">*</span></label>
                     <input id="pn-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="e.g. maria@example.com" className={FIELD} />
+                  </div>
+                  <div>
+                    <label className={LABEL} htmlFor="pn-address">Address<span className="text-[#d92d20] ml-0.5" aria-hidden="true">*</span></label>
+                    <input id="pn-address" required value={address} onChange={(e) => setAddress(e.target.value)} autoComplete="street-address" placeholder="e.g. 120 Main St, Bronx" className={FIELD} />
+                  </div>
+                  <div>
+                    <label className={LABEL} htmlFor="pn-state">State<span className="text-[#d92d20] ml-0.5" aria-hidden="true">*</span></label>
+                    <input id="pn-state" required value={state} onChange={(e) => setState(e.target.value)} autoComplete="address-level1" placeholder="e.g. New York" className={FIELD} />
+                  </div>
+                  <div>
+                    <label className={LABEL} htmlFor="pn-message">Short message</label>
+                    <textarea id="pn-message" rows={3} maxLength={500} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="e.g. We place about 200 terminals a year with grocery merchants." className={`${FIELD} resize-none`} />
                   </div>
                   {sendError && (
                     <div className="px-4 py-3 rounded-xl bg-[#fef3f2] border border-[#d92d20]/30 text-[14px] text-[#b42318]">

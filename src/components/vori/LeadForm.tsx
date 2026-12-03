@@ -16,6 +16,9 @@ export const LeadForm: React.FC<LeadFormProps> = ({ context, onDone }) => {
   const [phone, setPhone] = useState("");
   const [lanes, setLanes] = useState("");
   const [address, setAddress] = useState("");
+  const [streetAddress, setStreetAddress] = useState("");
+  const [state, setState] = useState("");
+  const [message, setMessage] = useState("");
   const [addHandheld, setAddHandheld] = useState(false);
   const [addEsl, setAddEsl] = useState(false);
   const [addDualDisplay, setAddDualDisplay] = useState(false);
@@ -41,6 +44,9 @@ export const LeadForm: React.FC<LeadFormProps> = ({ context, onDone }) => {
         phone,
         registers: lanes,
         cityAndZip: address,
+        address: streetAddress,
+        state,
+        message,
         extras: extras.length ? extras.join(", ") : "None selected",
         source: context ?? "Website",
       });
@@ -186,6 +192,51 @@ export const LeadForm: React.FC<LeadFormProps> = ({ context, onDone }) => {
               className="w-full px-4 py-3 rounded-xl bg-white border border-[#07080a]/20 focus:border-[#07080a] focus:outline-none text-[15px] placeholder:text-[#07080a]/35"
             />
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-[13.5px] font-medium text-[#07080a]/70 mb-1.5">
+              Address<span className="text-[#d92d20] ml-0.5" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              value={streetAddress}
+              onChange={(e) => setStreetAddress(e.target.value)}
+              autoComplete="street-address"
+              placeholder="e.g. 120 Main St"
+              className="w-full px-4 py-3 rounded-xl bg-white border border-[#07080a]/20 focus:border-[#07080a] focus:outline-none text-[15px] placeholder:text-[#07080a]/35"
+            />
+          </div>
+          <div>
+            <label className="block text-[13.5px] font-medium text-[#07080a]/70 mb-1.5">
+              State<span className="text-[#d92d20] ml-0.5" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              value={state}
+              onChange={(e) => setState(e.target.value)}
+              autoComplete="address-level1"
+              placeholder="e.g. New York"
+              className="w-full px-4 py-3 rounded-xl bg-white border border-[#07080a]/20 focus:border-[#07080a] focus:outline-none text-[15px] placeholder:text-[#07080a]/35"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-[13.5px] font-medium text-[#07080a]/70 mb-1.5">
+            Short message
+          </label>
+          <textarea
+            rows={3}
+            maxLength={500}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="e.g. We open at 7am and need the scale set up before opening."
+            className="w-full px-4 py-3 rounded-xl bg-white border border-[#07080a]/20 focus:border-[#07080a] focus:outline-none text-[15px] placeholder:text-[#07080a]/35 resize-none"
+          />
         </div>
 
         {/* Optional Hardware Available to Purchase */}
