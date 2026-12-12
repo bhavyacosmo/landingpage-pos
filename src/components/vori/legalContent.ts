@@ -20,7 +20,7 @@ export interface LegalDoc {
 export const PRIVACY: LegalDoc = {
   slug: "privacy-policy",
   title: "Privacy Policy",
-  updated: "November 4, 2026",
+  updated: "December 12, 2026",
   contactHeading: "Questions, or want your data deleted?",
   summary: [
     "We never sell your data.",
@@ -93,6 +93,9 @@ export const PRIVACY: LegalDoc = {
           "Only shoppers who agreed receive them. The store must get that permission.",
           "Shoppers can reply STOP, use the unsubscribe link, or ask the store to remove them.",
           "We never use shopper data to market our own products.",
+          "Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.",
+          "Text messaging originator opt-in data and consent will not be shared with any third parties, except the text-message providers that deliver the messages.",
+          "Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, or HELP for help.",
         ],
       ],
     },
@@ -206,7 +209,7 @@ export const PRIVACY: LegalDoc = {
 export const TERMS: LegalDoc = {
   slug: "terms-of-service",
   title: "Terms of Service",
-  updated: "October 22, 2026",
+  updated: "December 12, 2026",
   contactHeading: "Questions about these terms?",
   summary: [
     "Your store data stays yours.",
@@ -254,6 +257,13 @@ export const TERMS: LegalDoc = {
       title: "You keep your payment, EBT and WIC approvals in good standing",
       body: [
         "That means your payment-processing account, your USDA EBT SNAP authorization and your state WIC approvals, and following their rules. Subscription fees, if any, are billed as agreed at sign-up and are not refundable unless the law says so.",
+      ],
+    },
+    {
+      nav: "Text messages",
+      title: "Text messages",
+      body: [
+        "Stores using Produce AI POS may send shoppers texts about offers and loyalty rewards, but only to shoppers who agreed at checkout. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out at any time, or HELP for help. You can also contact support@producepos.app. Carriers are not liable for delayed or undelivered messages. See our Privacy Policy: https://www.produceai.co/privacy-policy",
       ],
     },
     {

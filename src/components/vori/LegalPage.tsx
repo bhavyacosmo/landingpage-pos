@@ -3,6 +3,27 @@ import { LegalDoc } from "./legalContent";
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+/** Turns web addresses and emails inside legal text into links. */
+const linkify = (text: string): React.ReactNode => {
+  const parts = text.split(/(https?:\/\/[^\s]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) => {
+    if (i % 2 === 0) return part;
+    // Keep sentence-ending punctuation outside the link
+    const match = part.match(/^(.*?)([.,;:)]*)$/) as RegExpMatchArray;
+    const [, target, trailing] = match;
+    const href = target.includes("@") && !target.startsWith("http") ? `mailto:${target}` : target;
+    return (
+      <React.Fragment key={i}>
+        <a href={href} className="text-ink underline underline-offset-4 hover:text-ink/70">
+          {target}
+        </a>
+        {trailing}
+      </React.Fragment>
+    );
+  });
+};
+
 /** Where am I? Three pages, one row. */
 export const PageTabs: React.FC<{ current: "privacy-policy" | "terms-of-service" | "contact" | "partnerships" }> = ({ current }) => {
   const tabs = [
@@ -128,7 +149,7 @@ export const LegalPage: React.FC<{ doc: LegalDoc }> = ({ doc }) => {
                 <div className="mt-5 space-y-4 text-[17px] leading-[1.7] text-ink/70">
                   {s.body.map((b, k) =>
                     typeof b === "string" ? (
-                      <p key={k}>{b}</p>
+                      <p key={k}>{linkify(b)}</p>
                     ) : (
                       <ul key={k} className="border-t border-ink/10">
                         {b.map((it) => {
@@ -137,10 +158,10 @@ export const LegalPage: React.FC<{ doc: LegalDoc }> = ({ doc }) => {
                             <li key={it} className="py-3 border-b border-ink/10 leading-[1.55]">
                               {m ? (
                                 <>
-                                  <span className="font-semibold text-ink">{m[1]}:</span> {m[2]}
+                                  <span className="font-semibold text-ink">{m[1]}:</span> {linkify(m[2])}
                                 </>
                               ) : (
-                                it
+                                linkify(it)
                               )}
                             </li>
                           );
