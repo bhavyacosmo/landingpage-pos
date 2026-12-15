@@ -33,19 +33,17 @@ export const MEDIA = {
     scale: "/images/slots/scale.jpg" as string | null,
     /** Second scale shot, shown on hover over the scale card. */
     scaleOpen: "/images/slots/scale-open.jpg" as string | null,
-    /** Looping video for the scale card. When set, it replaces the scale photo and its hover shot. */
-    scaleVideo: "/images/slots/scale-video.mp4" as string | null,
-    /** Still frame shown while the scale video loads. */
-    scaleVideoPoster: "/images/slots/scale-video-poster.jpg" as string | null,
+    /** Looping video for the "POS terminal" card in the free kit, with the still frame shown while it loads. */
+    terminalVideo: "/images/slots/terminal-video.mp4" as string | null,
+    terminalVideoPoster: "/images/slots/terminal-video-poster.jpg" as string | null,
+    /** Looping video for the "Scale with display" card in the free kit, with its still frame. */
+    scaleDisplayVideo: "/images/slots/scale-display-video.mp4" as string | null,
+    scaleDisplayVideoPoster: "/images/slots/scale-display-video-poster.jpg" as string | null,
     /** Epson thermal receipt printer (free kit). Save the photo as public/images/slots/receipt-printer.jpg and set this path. */
     printer: "/images/slots/receipt-printer.jpg" as string | null,
     /** Zebra ZQ610 Plus label printer (paid, paired with the handheld). */
     /** Second printer shot (lid open), shown on hover over the printer card. */
     printerOpen: "/images/slots/receipt-printer-open.jpg" as string | null,
-    /** Looping video for the printer card. When set, it replaces the printer photo and its hover shot. */
-    printerVideo: "/images/slots/printer-video.mp4" as string | null,
-    /** Still frame shown while the printer card video loads. */
-    printerVideoPoster: "/images/slots/printer-video-poster.jpg" as string | null,
     labelPrinter: "/images/slots/label-printer.jpg" as string | null,
     labelPrinterOpen: "/images/slots/printer-open.jpg" as string | null,
     drawer: "/images/slots/drawer.jpg" as string | null,
