@@ -35,11 +35,20 @@ const HOVER: Record<string, { src: string; alt: string } | undefined> = {
   drawer: MEDIA.hardware.drawerOpen ? { src: MEDIA.hardware.drawerOpen, alt: "Cash drawer open, showing the bill and coin tray" } : undefined,
 };
 
+/** Free-kit cards that play a looping video instead of their photo. */
+const VIDEO: Record<string, { src: string; poster?: string; label: string } | undefined> = {
+  scale: MEDIA.hardware.scaleVideo
+    ? { src: MEDIA.hardware.scaleVideo, poster: MEDIA.hardware.scaleVideoPoster ?? undefined, label: "POS scale with its touchscreen showing the Produce AI start screen" }
+    : undefined,
+  printer: MEDIA.hardware.printerVideo
+    ? { src: MEDIA.hardware.printerVideo, poster: MEDIA.hardware.printerVideoPoster ?? undefined, label: "Produce AI POS terminal starting up and showing the Produce AI start screen" }
+    : undefined,
+};
+
 const labelPhoto = MEDIA.hardware.labelPrinter ?? "/images/slots/label-printer.jpg";
 const handheldPhoto = MEDIA.hardware.handheld ?? STAND_IN.handheld;
 
 const photo = (k: keyof typeof STAND_IN & keyof typeof MEDIA.hardware) => MEDIA.hardware[k] ?? STAND_IN[k];
-
 export const Hardware: React.FC<Props> = ({ onBookDemo }) => {
   const pass = useRef<HTMLDivElement>(null);
 
@@ -76,8 +85,22 @@ export const Hardware: React.FC<Props> = ({ onBookDemo }) => {
           {FREE.map((h) => (
             <article key={h.k} className="group card-lift">
               <div data-reveal="media" className="zoom-frame relative rounded-[24px] bg-ink aspect-[4/3.1]">
-                <img src={photo(h.k)} alt={ALT[h.k]} loading="lazy" className={`slot-img ${h.k === "scale" ? "!object-[50%_58%]" : ""}`} />
-                {HOVER[h.k] && (
+                {VIDEO[h.k] ? (
+                  <video
+                    src={VIDEO[h.k]!.src}
+                    poster={VIDEO[h.k]!.poster}
+                    autoPlay={!prefersReducedMotion()}
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={VIDEO[h.k]!.label}
+                    className="slot-img"
+                  />
+                ) : (
+                  <img src={photo(h.k)} alt={ALT[h.k]} loading="lazy" className={`slot-img ${h.k === "scale" ? "!object-[50%_58%]" : ""}`} />
+                )}
+                {HOVER[h.k] && !VIDEO[h.k] && (
                   <img
                     src={HOVER[h.k]!.src}
                     alt={HOVER[h.k]!.alt}

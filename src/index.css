@@ -202,11 +202,14 @@ p, li, dd { text-wrap: pretty; }
 .zoom-frame {
   overflow: hidden;
 }
-.zoom-frame img {
+.zoom-frame img,
+.zoom-frame video {
   transition: transform 0.7s var(--ease);
 }
 .zoom-frame:hover img,
-.group:hover .zoom-frame img {
+.zoom-frame:hover video,
+.group:hover .zoom-frame img,
+.group:hover .zoom-frame video {
   transform: scale(1.03);
 }
 
@@ -389,7 +392,8 @@ p, li, dd { text-wrap: pretty; }
   }
   .btn,
   .card-lift,
-  .zoom-frame img {
+  .zoom-frame img,
+  .zoom-frame video {
     transition: none;
   }
 }
