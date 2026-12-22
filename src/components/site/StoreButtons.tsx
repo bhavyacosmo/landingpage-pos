@@ -37,7 +37,7 @@ export const STORES = [
   {
     label: "Windows",
     note: "POS Lane Setup for Windows",
-    href: "https://github.com/nikhildhanda04/Produce-Pos-/releases/download/v1.0.218/Produce-POS-Lane-Setup-1.0.218.exe",
+    href: "https://github.com/nikhildhanda04/Produce-Pos-/releases/latest/download/Produce-POS-Lane-Setup.exe",
     Icon: WindowsMark,
   },
 ];
